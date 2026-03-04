@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Create user" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-03-02T22:22:58.963Z" hostname="DESKTOP-DBC1UKA" time="1.195">
+  <properties/>
+  <testcase name="Create user successfully" classname="Create user" time="1.195"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

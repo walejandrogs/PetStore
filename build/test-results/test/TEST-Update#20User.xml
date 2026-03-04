@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Update User" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-03-02T22:23:00.178Z" hostname="DESKTOP-DBC1UKA" time="1.214">
+  <properties/>
+  <testcase name="Update User successfully" classname="Update User" time="1.214"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

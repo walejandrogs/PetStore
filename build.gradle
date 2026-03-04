@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    // Usa la versión del plugin que coincida con tus librerías (3.3.0)
+    id "net.serenity-bdd.serenity-gradle-plugin" version "3.3.0"
+}
+
+group 'com.demoblaze'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+// Configuración MODERNA para especificar la versión de Java 8
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+// Configuración de codificación para compilación
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+
+dependencies {
+    // Serenity Core
+    // Serenity Base (Mantenemos 3.3.0)
+    implementation 'net.serenity-bdd:serenity-core:3.3.0'
+    implementation 'net.serenity-bdd:serenity-cucumber:3.3.0'
+    implementation 'net.serenity-bdd:serenity-screenplay:3.3.0'
+    implementation 'net.serenity-bdd:serenity-screenplay-rest:3.3.0' // Baja esta de 3.6.0 a 3.3.0
+
+    // SOLUCIÓN AL ERROR: Jackson Datatype Modules
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.13.3'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.13.3'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.3'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.26'
+    annotationProcessor 'org.projectlombok:lombok:1.18.26'
+
+    // El resto de tus dependencias...
+    implementation 'junit:junit:4.13.2'
+    implementation 'org.slf4j:slf4j-simple:1.7.7'
+    implementation 'org.apache.poi:poi:3.17'
+    implementation 'org.apache.poi:poi-ooxml:5.2.3'
+
+    testImplementation(
+            "io.github.bonigarcia:webdrivermanager:5.6.1",
+            "org.assertj:assertj-core:3.24.2"
+    )
+}
+
+// Configuración para ejecutar con el runner de Serenity/JUnit 4
+test {
+    // Asegúrate de NO usar useJUnitPlatform() aquí, ya que queremos usar JUnit 4 Runner
+    testLogging.showStandardStreams = true
+    systemProperties System.getProperties()
+}
+
+// Tareas de Serenity para generación de reportes
+gradle.startParameter.continueOnFailure = true
+tasks.withType(JavaCompile){
+    options.annotationProcessorPath = configurations.annotationProcessor
+}
